@@ -4,9 +4,9 @@
 
 * [Structure of Project](https://github.com/leiget/Godot_FPC_Base/wiki/Structure-of-Project)
 
-* Design of Main.tscn
+* [Design of Main.tscn](https://github.com/leiget/Godot_FPC_Base/wiki/Design-of-Main.tscn)
 
-* Design of Player.tscn
+* [Design of Player.tscn](https://github.com/leiget/Godot_FPC_Base/wiki/Design-of-Player.tscn)
 
 * Design of Base.tscn
 
