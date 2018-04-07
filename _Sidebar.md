@@ -8,7 +8,7 @@
 
 * [Design of Player.tscn](https://github.com/leiget/Godot_FPC_Base/wiki/Design-of-Player.tscn)
 
-* Design of Base.tscn
+* [Design of Base.tscn](https://github.com/leiget/Godot_FPC_Base/wiki/Design-of-Base.tscn-Scene)
 
 * [Debug Scenes](https://github.com/leiget/Godot_FPC_Base/wiki/Debug-Scenes)
 
