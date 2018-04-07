@@ -1,4 +1,4 @@
-# Section 01: Project Overview
+### Section 01: Project Overview
 
 * [Quick Intro](https://github.com/leiget/Godot_FPC_Base/wiki/Quick-Intro)
 
@@ -12,4 +12,39 @@
 
 * [Debug Scenes](https://github.com/leiget/Godot_FPC_Base/wiki/Debug-Scenes)
 
-# Section 02: Player.gd Script
+### Section 02: Player.gd Script
+
+* Summary of Contents of Player.gd
+
+* Global Variables In-Depth
+
+* Functions Explained In-Depth
+    * Quick Reference of the Functions
+    * Step_Player_Up()
+    * InterpolateCamera()
+    * Slope_AffectSpeed()
+    * Touch_CheckAndExecute()
+
+* _ready()
+
+* _unhandled_input()
+
+* _physics_process()
+
+### Section 03: Math Terms and Functions Explained
+
+* lerp()
+
+* pow()
+
+### Section 04: Normals Explained
+
+* Coordinate System
+
+* Vectors
+
+* Transforms
+
+* Normalization
+
+* Dot Product
