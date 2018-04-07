@@ -120,4 +120,4 @@ The input of the project is simple. All the used actions look like this:
     * Toggles the visibility of the debug label in the player scene tree.
 
 # Extra Information
-How to use the debug scenes and scripts is explained in the “Debug Scenes” section.
+How to use the debug scenes and scripts is explained in the [“Debug Scenes”](https://github.com/leiget/Godot_FPC_Base/wiki/Debug-Scenes) section.
