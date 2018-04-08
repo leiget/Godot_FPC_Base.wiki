@@ -33,7 +33,7 @@
 
 ### Section 03: Math Terms and Functions Explained
 
-* lerp()
+* [lerp()](https://github.com/leiget/Godot_FPC_Base/wiki/lerp())
 
 * pow()
 
