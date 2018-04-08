@@ -14,9 +14,9 @@
 
 ### Section 02: Player.gd Script
 
-* Summary of Contents of Player.gd
+* [Summary of Contents of Player.gd](https://github.com/leiget/Godot_FPC_Base/wiki/Summary-of-Contents-of-Player.gd-Script)
 
-* Global Variables In-Depth
+* [Global Variables In-Depth](https://github.com/leiget/Godot_FPC_Base/wiki/Global-Variables-In-Depth)
 
 * Functions Explained In-Depth
     * Quick Reference of the Functions
