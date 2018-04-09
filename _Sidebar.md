@@ -18,12 +18,12 @@
 
 * [Global Variables In-Depth](https://github.com/leiget/Godot_FPC_Base/wiki/Global-Variables-In-Depth)
 
-* Functions Explained In-Depth
-    * Quick Reference of the Functions
-    * Step_Player_Up()
-    * InterpolateCamera()
-    * Slope_AffectSpeed()
-    * Touch_CheckAndExecute()
+* [Functions Explained In-Depth](https://github.com/leiget/Godot_FPC_Base/wiki/Functions-Explained-In-Depth)
+    * [Quick Reference of the Functions](https://github.com/leiget/Godot_FPC_Base/wiki/Functions-Explained-In-Depth#quick-reference-of-the-functions)
+    * [Step_Player_Up()](https://github.com/leiget/Godot_FPC_Base/wiki/Functions-Explained-In-Depth#step_player_up)
+    * [InterpolateCamera()](https://github.com/leiget/Godot_FPC_Base/wiki/Functions-Explained-In-Depth#interpolatecamera)
+    * [Slope_AffectSpeed()](https://github.com/leiget/Godot_FPC_Base/wiki/Functions-Explained-In-Depth#slope_affectspeed)
+    * [Touch_CheckAndExecute()](https://github.com/leiget/Godot_FPC_Base/wiki/Functions-Explained-In-Depth#touch_checkandexecute)
 
 * _ready()
 
@@ -35,7 +35,7 @@
 
 * [lerp()](https://github.com/leiget/Godot_FPC_Base/wiki/lerp())
 
-* pow()
+* [pow()](https://github.com/leiget/Godot_FPC_Base/wiki/pow())
 
 ### Section 04: Normals Explained
 
