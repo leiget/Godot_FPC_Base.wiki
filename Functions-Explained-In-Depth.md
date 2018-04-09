@@ -65,7 +65,7 @@ It then checks to see if the global position of the collision slide is even abov
 
 If it is it gets the local position of the collision position by using “**to_local(Step_CollPos)**”. Since this is called inside “**Player.gd**" that is attached to “**Player.tscn**”, it returns the collision position in the player’s local space.
 
-```
+```python
 Step_PlayerVel_Global_Norm = Vector3(	Slope_PlayerVelVec2D.x ,
 						0.0,
 						Slope_PlayerVelVec2D.y )
@@ -151,7 +151,7 @@ It can be difficult to visualize what’s going on in your code, but it’s esse
 
 The next lines of code are:
 
-```
+```python
 Step_CollPos.x = to_global(Step_CollPos_RelToPlayer * Step_RaycastDistMultiplier).x
 Step_CollPos.y = Player_GlobalFeetPos_Y + Step_MaxHeight
 Step_CollPos.z = to_global(Step_CollPos_RelToPlayer * Step_RaycastDistMultiplier).z
@@ -169,7 +169,7 @@ The reason we are doing all this is because we are going to use “**Step_CollPo
 
 The first being the next few lines of code:
 
-```
+```python
 Ray_SpaceState = get_world().get_direct_space_state()
 Ray_From = Vector3(Player_Position.x , Step_CollPos.y , Player_Position.z)
 Ray_To = Step_CollPos
@@ -202,7 +202,7 @@ It first checks to see if the ray cast just done is empty. If it isn’t, then n
 
 But, if it is empty, we move on with the code.
 
-```
+```python
 Ray_From = Step_CollPos
 Ray_To = Vector3( Step_CollPos.x , Player_Position.y + (Player_Height * 0.5) + ( to_global(Step_CollPos_RelToPlayer).y - Player_GlobalFeetPos_Y) , Step_CollPos.z )
 Ray_Result = Ray_SpaceState.intersect_ray(Ray_From,Ray_To,[self])
@@ -224,7 +224,7 @@ The reason that the ray cast goes so high is that it shoots all the way up to wh
 
 Then it checks to see if the ray cast hit anything. If it did, nothing happens, and if it isn’t the last slide collision, it goes to the next slide. If it didn’t then we move on.
 
-```
+```python
 Ray_From = Step_CollPos
 Ray_To = Vector3(Step_CollPos.x , Player_GlobalFeetPos_Y , Step_CollPos.z)
 Ray_Result = Ray_SpaceState.intersect_ray(Ray_From,Ray_To,[self])
@@ -276,7 +276,7 @@ After we get the local Y axis component of the the camera position, we subtract 
 
 In this picture, it shows how after the player is moved up, the global vertical position of the camera is still the same. We do this by subtracting  the local position of the camera by the height of the step, because remember that whenever we move the player we move the camera. So any changes to the camera will need to be done in local space.
 
-```	
+```python
 if(CamInterpo_StartingPos_Local_Y < 0.0):
 	CamInterpo_StartingPos_Local_Y = 0.0
 ```
@@ -373,7 +373,7 @@ And we return the current time after being incremented so we can use it in the n
 
 Now, if the interpolation is over and the camera has reached its final position:
 
-```
+```python
 # Otherwise, if time is up and the camera is in it's final position...
 else:
 	# Make sure to manually set the final Y position of the camera, just in case.
@@ -435,7 +435,7 @@ We get the horizontal floor normals; the X and Z axis. We get these instead of t
 
 And, of course, we normalize the 2D vector so we can have accurate dot products.
 
-```
+```python
 Slope_PlayerVelVec2D =
 Vector2(
 	(TempMoveVel_FWAndBW.x + 	TempMoveVel_LeftAndRight.x) ,
@@ -455,7 +455,7 @@ Here we get the dot product of the normalized floor vector and the player’s ve
 
 Check the file “**slope_dot_pro.mp4**” in the “**documents/manual_reference_files**” folder for a visualization of what we have looked at so far. (I can’t put the video file here, for some reason).
 
-```
+```python
 if(Slope_DotProduct > 0):
 	Slope_DotProduct *= Slope_EffectMultiplier_ClimbingDown
 else:
@@ -464,7 +464,7 @@ else:
 
 We then check to see if the player is going up or down the slope. If the dot product is more than 0 (that means he’s moving along with the normal of the slope), the dot product is multiplied by the effect multiplier for climbing down. And if the dot product is less than 0, the opposite happens, but instead of multiplying by a positive number, we are multiplying by a negative number. This is to avoid the player’s velocity from being positive, as the dot product when moving up a slope is negative and we multiply the falling speed by it, causing it to be negative. Then later when we calculate the final vertical velocity of the player we ultimately multiply the falling speed variable by a a negatived “**Falling_Speed**”, as shown here:
 
-```
+```python
 Falling_Speed = Falling_Gravity * Falling_Speed_Multiplier
 FinalMoveVel.y = -Falling_Speed
 ```
@@ -473,7 +473,7 @@ So if the slope dot product variable is negative the final velocity will be inve
 
 Moving on, “**Slope_EffectMultiplier_ClimbingDown**” by default is “**1.5**”. This means that when going down a ramp the character is pulled down harder by gravity than when going up it or walking on a flat surface. The reasons for this are outlined at the beginning of this section. The “**Slope_AffectSpeed()**” section, that is.
 
-```
+```python
 Falling_Speed_Multiplier =	 lerp(
 Falling_Speed_Multiplier_Default ,
 1.0 ,
@@ -497,7 +497,7 @@ As the second argument we have “**1.0**”. Let’s say the player hit a very 
 
 And the final argument is the weight of the linear interpolation. Let’s take a look and then break it all down:
 
-```
+```python
 pow(
 	acos( get_slide_collision(Slide).normal.y ) / acos( MaxFloorAngleNor_Y ) *
 		Slope_DotProduct ,
@@ -511,7 +511,7 @@ And the first part we are going to look at is this:
 
 So the first thing this “**lerp()**” line does is get the angle, in radians, of the floor normal and divide it by the angle, in radians, of the maximum floor angle the player can walk on. Here an example:
 
-```
+```python
 acos( get_slide_collision(Slide).normal.y ) = 0.436317612 (which is about 25 degrees)
 acos( MaxFloorAngleNor_Y ) = 0.700000291 (which is about 40 degrees)
 
@@ -522,7 +522,7 @@ So what this does is find out, in percentage, how steep the floor is in relation
 
 Continuing from our example, the next part is this:
 
-```
+```python
 Slope_DotProduct = 0.25
 
 0.623310615 * 0.25 = 0.155827654
@@ -538,7 +538,7 @@ Check the “[**Math Terms and Functions Explained > pow()**](https://github.com
 
 We now have the final weight we want for our “**lerp()**” function, and now we can get our final result:
 
-```
+```python
 Falling_Speed_Multiplier_Default = 0.25
 
 Falling_Speed_Multiplier  = lerp ( 0.25 , 1.0 , 0.024282258 ) = ~0.268212
@@ -553,7 +553,7 @@ The reason this is so low is because of two reasons:
 
 So after everything is done “**Falling_Speed**” will be used as the final vertical velocity, but will be negated at the end of the “**_physics_process() > VERTICAL MOVEMENT > FALLING**” section, shown here:
 
-```
+```python
 # Apply final falling velocity.
 FinalMoveVel.y = -Falling_Speed
 ```
@@ -601,7 +601,7 @@ And then we activate the function in question.
 
 After that for loop is finished, we go on to these lines:
 
-```
+```python
 SlideCollisions.clear()
 SlideCollisions.resize(MaxSlides)
 ```
@@ -624,7 +624,7 @@ This then adds the current slide to the slide collision array.
 
 On the other hand, if the current loop iteration is more than the number of slides:
 
-```
+```python
 else:
 	# Set the current element to null.
 	SlideCollisions[Index] = null	
@@ -634,7 +634,7 @@ We simply set the current element of the slide collision array to “**null**”
 
 After that we start a new loop:
 
-```
+```python
 for Index in range(Touch_ObjectsTouched.size()):
 	if(Touch_ObjectsTouched[Index] != null):
 ```
@@ -645,7 +645,7 @@ The first line starts a new for loop which goes through each element of the “*
 
 The second line checks to see if the current element of the array is empty, so as to not try to accessing something that isn’t there.
 
-```
+```python
 if(not SlideCollisions.has(Touch_ObjectsTouched[Index])):
 	Touch_ObjectsTouched[Index] = null
 ```
@@ -656,7 +656,7 @@ If it doesn’t, then it nullifies the current element in the “**Touch_Objects
 
 Now that we’ve taken a look at what happens when there’s a collision slide, now we are going to look to see what happens when there isn’t a slide collision:
 
-```
+```python
 # Otherwise, if there aren't slide collisions...
 else:
 	Ray_SpaceState = get_world().get_direct_space_state()
@@ -674,7 +674,7 @@ Since we can’t get a slide collision from the player body, we need to shoot a 
 
 After we shoot the ray cast down from the center of the player:
 
-```
+```python
 if(Ray_Result):
 	if(Ray_Result.collider.has_method("Touched_Function")):
 		if(not Touch_ObjectsTouched.has(Ray_Result.collider)):
@@ -686,7 +686,7 @@ Then we check if the ray cast hit an object with a “**Touched_Function()**” 
 
 If it has that function, then we check if the “Touch_ObjectsTouched” array already has that object. If it doesn’t, then we move on to:
 
-```
+```python
 Touch_ObjectsTouched[0] = Ray_Result.collider
 Touch_ObjectsTouched[0].Touched_Function()
 ```
@@ -697,7 +697,7 @@ Then we activate the function of that object.
 
 So that shows what happens if we have a result of the ray cast, but what happens if we don’t? It’s exactly the same thing that happens if the slide count is greater than 0. But I’ll explain it once more, for completion:
 
-```
+```python
 else:
 	SlideCollisions.clear()
 	SlideCollisions.resize(MaxSlides)
@@ -705,7 +705,7 @@ else:
 
 First we clear the slide collision array. Then we resize it back to what it was.
 
-```
+```python
 for Index in range(SlideCollisions.size()):
 	if(Index < SlideCount):
 		SlideCollisions[Index] = get_slide_collision(Index).collider
@@ -713,14 +713,14 @@ for Index in range(SlideCollisions.size()):
 
 Then we setup a for loop that goes through the slide collision array. It checks to see if the current loop iteration is less than the slide count. If it is, it goes on to adding the current slide collision to the slide collision index.
 
-```
+```python
 else:
 	SlideCollisions[Index] = null
 ```
 
 However, if the for loop iteration is more than the slide count, then what we do is simply make the slide collision array element “**null**”.
 
-```
+```python
 for Index in range(Touch_ObjectsTouched.size()):
 	if(Touch_ObjectsTouched[Index] != null):
 		if(not SlideCollisions.has(Touch_ObjectsTouched[Index])):
