@@ -1,6 +1,8 @@
 This section explains, in detail, what each variable does at the top of the file, and where they are used. It also shows the default values of each one. The reason for these global variables is I don’t think it’s optimal to keep creating and freeing variables inside code. Let’s say the following code is inside “**_physics_process()**”:
 
-`var SomeVar = self.translation.y`
+```python
+var SomeVar = self.translation.y
+```
 	
 If this variable is used over and over again each frame, I like to just create it at the top of the file once and always have it. I’m not sure if the variable is freed from memory after a single loop of “**_physics_process()**” or after the script is dereferenced, but it makes me feel better.
 
@@ -25,7 +27,9 @@ Says how the script must be used for correct functionality. They are:
 This extends the current script’s functionality to include the named class type and all its ancestors.
 For instance, the “**KinematicBody**” inheritance tree looks like this:
 
-`KinematicBody < PhysicsBody < CollisionObject < Spatial < Node < Object`
+```python
+KinematicBody < PhysicsBody < CollisionObject < Spatial < Node < Object
+```
 
 As you can see, “**KinematicBody**” inherits all these classes. But what does that mean? It means you can use all these other classes’ functions. For instance, the “**Spatial**” class has the funtion “**get_global_transform()**”, which gets the global transform matrix of the current node.
 When you type “**extend KinematicBody**”, it extends the “**KinematicBody**” functionality to include all the inherited ancestors, and in my example you can therefore use “**get_global_transform()**”, even though “**KinematicBody**” itself doesn’t have that function.
@@ -369,7 +373,7 @@ Variables concerning the slowing down or speeding up of the player while on an i
 * **Slope_PlayerVelVec2D = Vector2(0.0, 0.0)**
 	* The player horizontal velocity.
 	* Used in:
-		* “**Step_Player_Up()**” to find out if the player is more than 11.5 degrees perpendicular to the step before attempting to move him up it. Explained in the “**Step_Player_Up()**” section.
+		* “**Step_Player_Up()**” to find out if the player is more than 11.5 degrees perpendicular to the step before attempting to move him up it. Explained in the “[**Step_Player_Up()**](https://github.com/leiget/Godot_FPC_Base/wiki/Functions-Explained-In-Depth#step_player_up)” section.
 		* “**Slope_AffectSpeed()**” to compare it to the slopes normal to see if the character is moving up, down, or sideways on a slope.
 * **Slope_FloorNor2D = Vector2(0.0, 0.0)**
 	* The floor’s normal on the horizontal normals.
@@ -405,7 +409,7 @@ Variables concerning the stepping up of the player upon steps and raised platfor
 	* I put it here because it is modified in the "**Step_Player_Up()**" function.
 	* Used in “**Step_Player_Up()**” to set the global position of the player’s camera before moving up the step.
 
-These variables, below, are used for keeping the player from trying to move up a step if he is too parallel to it, causing him to step up and slide back down repeatedly because he is not able to fully get on the step, but only on the edge. Check the “**Stepping Up**” section for more information.
+These variables, below, are used for keeping the player from trying to move up a step if he is too parallel to it, causing him to step up and slide back down repeatedly because he is not able to fully get on the step, but only on the edge. Check the “[**Step_Player_Up()**](https://github.com/leiget/Godot_FPC_Base/wiki/Functions-Explained-In-Depth#step_player_up)” section for more information.
 
 * **Step_PlayerVel_Global_Norm = Vector3(0,0,0)**
 	* The global velocity of the player, normalized.
