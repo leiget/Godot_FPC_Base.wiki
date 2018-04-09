@@ -54,7 +54,9 @@ The reason that is important is because our next step in this loop is to set the
 
 After this, we add the instanced sphere to be a child of the current scene, which would be “**Main.tscn**” in this case, as it is the one that has this script attached to it. Here’s the code:
 
-`get_tree().get_root().get_child(0).call_deferred("add_child", Coll_Sphere_Array[x])`
+```python
+get_tree().get_root().get_child(0).call_deferred("add_child", Coll_Sphere_Array[x])
+```
 
 [Click here to go to the online Godot manual to see how scene trees work.](http://docs.godotengine.org/en/stable/getting_started/step_by_step/scene_tree.html)
 
@@ -64,7 +66,9 @@ One important aspect of this line of code is the “**called_deferred()**” fun
 
 The first argument of “**call_deferred()**” is the function you want to execute when everything is done loading,  which in this case is “**add_child()**” without the parentheses. It must be a string. The second argument is the what you want the first argument of “**add_child()**” to be. If you have another function with multiple arguments just add them in a comma separated list. An example:
 
-`call_deferred(“SomeFunc”, 1.2, SomeVar, 5.0)`
+```python
+call_deferred(“SomeFunc”, 1.2, SomeVar, 5.0)
+```
 
 After that, we finally connect the “**Coll_Sphere_Show**” signal of the player’s node to the “**Coll_Sphere_Show()**” function of the collision sphere’s script. Make sure to emit that signal in “**Player.gd**” somewhere.
 
@@ -77,7 +81,7 @@ Lastly, at the bottom we have the example code you can put into “**Player.gd**
 ## Debug Scripts
 Here I explain how the two debug scripts work.
 ### Coll_Sphere.gd
-This is to be used with an “**ImmediateGeometry**” node. At the top it has a single global variable called “**Array_Element_Number**” to be used to say what element index the current instance of this script’s collision sphere inside the collision sphere array is. So if you have a “**MaxSlides**” of 4 inside the player’s script, then the “**Array_Element_Number**” at the top of the file represents the slide number to be visualized. Also check the "**Init_Script.gd**" section on the previous page for more information.
+This is to be used with an “**ImmediateGeometry**” node. At the top it has a single global variable called “**Array_Element_Number**” to be used to say what element index the current instance of this script’s collision sphere inside the collision sphere array is. So if you have a “**MaxSlides**” of 4 inside the player’s script, then the “**Array_Element_Number**” at the top of the file represents the slide number to be visualized. Also check the "[**Init_Script.gd**](https://github.com/leiget/Godot_FPC_Base/wiki/Design-of-Main.tscn#init_scriptgd)" section on for more information.
 
 “**_ready()**” makes a sphere and a line going through it. Check the Godot manual or online for tutorials and information about **ImmediateGeometry**.
 
