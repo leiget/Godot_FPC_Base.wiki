@@ -101,7 +101,7 @@ In this picture, we have the player moving north and a little bit to the east. L
 
 So now what we want to do is find out the angle between these two vectors. We’ll find out how why we need it later.
 
-`Step_CollPos_AngleToPlayer = abs(  asin( Step_CollPos_Global_RelToPlayer.dot(Step_PlayerVel_Global_Norm) )  )`
+`Step_CollPos_AngleToPlayer = abs( asin(Step_CollPos_Global_RelToPlayer.dot(Step_PlayerVel_Global_Norm)) )`
 
 In this line of code, we have a lot going on.
 
@@ -342,7 +342,7 @@ After that, the camera is moved back down to what it was before the player moved
 ## Example Usage
 Let’s say that we are going to call this function “**_physics_process()**”. It would look like this:
 
-`Current_Interpo_Time = InterpolateCamera( Cam_Start_Pos, Current_Interpo_Time , delta )`
+`Current_Interpo_Time = InterpolateCamera(Cam_Start_Pos, Current_Interpo_Time , delta)`
 
 Note that “**InterpolateCamera**” returns a value, and we are putting it into a variable called “**Current_Interpo_Time**”. This is because the function adds “**delta**” to the current interpolation timer inside of the function and returns it back to the timer variable so that it can be used in the next frame.
 
@@ -464,7 +464,7 @@ else:
 
 We then check to see if the player is going up or down the slope. If the dot product is more than 0 (that means he’s moving along with the normal of the slope), the dot product is multiplied by the effect multiplier for climbing down. And if the dot product is less than 0, the opposite happens, but instead of multiplying by a positive number, we are multiplying by a negative number. This is to avoid the player’s velocity from being positive, as the dot product when moving up a slope is negative and we multiply the falling speed by it, causing it to be negative. Then later when we calculate the final vertical velocity of the player we ultimately multiply the falling speed variable by a a negatived “**Falling_Speed**”, as shown here:
 
-``
+```
 Falling_Speed = Falling_Gravity * Falling_Speed_Multiplier
 FinalMoveVel.y = -Falling_Speed
 ```
