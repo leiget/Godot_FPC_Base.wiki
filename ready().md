@@ -29,7 +29,9 @@ State_OnCeiling = is_on_ceiling()
 
 After that set the collision states.
 
-`State_Falling = true`
+```python
+State_Falling = true
+```
 
 Then we set the player’s falling state to true, so that he starts falling when the level is started.
 
@@ -40,11 +42,15 @@ if(not Input.is_action_pressed(String_Jump)):
 
 This says whether or not the player is pressing the jump button. If he is, then he can’t jump until he releases it and then presses it again. This is just a safeguard and not that important.
 
-`Player_Position = translation`
+```python
+Player_Position = translation
+```
 
 This sets the initial position of the player’s position variable.
 
-`Player_GlobalFeetPos_Y = Player_Position.y - Player_Height * 0.5`
+```python
+Player_GlobalFeetPos_Y = Player_Position.y - Player_Height * 0.5
+```
 
 Then we get the global vertical position of the player’s feet.
 
@@ -55,10 +61,14 @@ if(Step_MaxHeight > Player_Height * 0.5):
 
 Then we check if the maximum step height is to high (above the halfway point of the player). If it is then we set it down to be half of the player’s height.
 
-`Debug_Label.set_text(Debug_Label_String)`
+```python
+Debug_Label.set_text(Debug_Label_String)
+```
 
 Then we set the initial debug label text.
 
-`Touch_ObjectsTouched.resize(MaxSlides)`
+```python
+Touch_ObjectsTouched.resize(MaxSlides)
+```
 
 And then we resize the “touched objects” array.
