@@ -70,4 +70,3 @@ Now the impulse variable needs to be set. It just gets our previous Vector3 vari
 Then we simply apply the impulse with “**apply_impulse()**”.
 
 ![](https://github.com/leiget/Godot_FPC_Base/blob/master/documents/wiki_pictures/impulse_and_pos.png)
-
