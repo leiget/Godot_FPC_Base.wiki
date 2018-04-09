@@ -25,9 +25,9 @@
     * [Slope_AffectSpeed()](https://github.com/leiget/Godot_FPC_Base/wiki/Functions-Explained-In-Depth#slope_affectspeed)
     * [Touch_CheckAndExecute()](https://github.com/leiget/Godot_FPC_Base/wiki/Functions-Explained-In-Depth#touch_checkandexecute)
 
-* _ready()
+* [_ready()](https://github.com/leiget/Godot_FPC_Base/wiki/ready())
 
-* _unhandled_input()
+* [_unhandled_input()](https://github.com/leiget/Godot_FPC_Base/wiki/unhandled_input())
 
 * _physics_process()
 
