@@ -1,4 +1,4 @@
-This chapter will detail, in order from top of the script to the bottom, what each thing does.
+This section will detail, in order from top of the script to the bottom, what each thing does.
 
 Global variables, functions, unhandled input, “**_ready()**”, and the main loop will be explained in further detail in its own chapter for easier consumption.
 
