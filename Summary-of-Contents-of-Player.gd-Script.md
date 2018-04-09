@@ -1,6 +1,6 @@
 This section will detail, in order from top of the script to the bottom, what each thing does.
 
-Global variables, functions, unhandled input, “**_ready()**”, and the main loop will be explained in further detail in its own chapter for easier consumption.
+Global variables, functions, unhandled input, “**_ready()**”, and the main loop will be explained in further detail in their own chapter for easier consumption.
 
 # Global Variables and Constants
 The top of the file, before the functions, contains notes, global variables, and constants, some of which are settings. The ones that are not don’t need to be edited, as they are just keep variables needed for functioning, such as “**SlideCount**” inside the “**SETTINGS > MOVEMENT**” section, which just holds is result of “**get_slide_count()**”.
