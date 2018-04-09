@@ -29,7 +29,7 @@
 
 * [_unhandled_input()](https://github.com/leiget/Godot_FPC_Base/wiki/unhandled_input())
 
-* _physics_process()
+* [_physics_process()](https://github.com/leiget/Godot_FPC_Base/wiki/physics_process())
 
 ### Section 03: Math Terms and Functions Explained
 
@@ -39,12 +39,12 @@
 
 ### Section 04: Normals Explained
 
-* Coordinate System
+* [Coordinate System](https://github.com/leiget/Godot_FPC_Base/wiki/Coordinate-System)
 
-* Vectors
+* [Vectors](https://github.com/leiget/Godot_FPC_Base/wiki/Vectors)
 
-* Transforms
+* [Transforms](https://github.com/leiget/Godot_FPC_Base/wiki/Transforms)
 
-* Normalization
+* [Normalization](https://github.com/leiget/Godot_FPC_Base/wiki/Normalization)
 
-* Dot Product
+* [Dot Product](https://github.com/leiget/Godot_FPC_Base/wiki/Dot-Product)
