@@ -187,7 +187,7 @@ This last part of this section happens if there isn’t any intersection of the 
 # Horizontal Movement
 Now we get information on the horizontal movement by the player and set the velocity of such.
 
-First off let’s take a look at the “**if**” and “else” statements in the “**FORWARD AND BACKWARDS CALCULATIONS**” section:
+First off let’s take a look at the “**if**” and “**else**” statements in the “**FORWARD AND BACKWARDS CALCULATIONS**” section:
 
 ```python
 if(Pressed_FW and not Pressed_BW):
