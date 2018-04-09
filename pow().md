@@ -22,7 +22,7 @@ Did you see what happened? We were able to be the square root of “**4**” by 
 Okay, this is useful. But what can it be used for? It can be used for many things, but in this script we use it to make a linear falloff into a smooth falloff.
 Let’s take a look at some examples. Let’s say we have a car. And whenever the player presses on the accelerate button, it takes some time to get to max speed. Let’s look at some variables:
 
-```
+```python
 CarSpeed = 0.0
 MaxSpeed = 120
 TimeToMax = 25
@@ -71,7 +71,7 @@ So a real-number example would look like this:
 
 `Jump_CurrentVel = 15.19 - (15.19 * ( pow(0.5 / 1.0 , 2) ))`
 
-```
+```python
 #Simplified.
 Jump_CurrentVel = 15.19 - ( 15.19 * ( 0.25 ) )
 
