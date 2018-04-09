@@ -29,39 +29,57 @@ Here is a quick reference of the functions and what they do, in case you need it
 # Step_Player_Up()
 This function simply steps the player up when encountering a step. This function should generally be used after a “**move_and_slide()**” is done so that the wall, floor, and ceiling states can be updated.
 	
-`if(SlideCount > 1):`
+```python
+if(SlideCount > 1):
+```
 
 The first thing it does is see if there are more than one slide collisions. This way the function only executes when encountering more than one slide, like if the player is running against a wall that would constitute 2 to 3 slides.
 
-`if(State_OnFloor):`
+```python
+if(State_OnFloor):
+```
 
 It then checks to see if the player is even on the floor. How can you step up something without being on the ground?
 
-`if(State_OnWalls):`
+```python
+if(State_OnWalls):
+```
 
 Then it checks to see if the player is on a wall. This is way if there are multiple slides, like going up a ramp, it won’t try to step up the ramp. There can also be multiple slides when simply walking on a level floor. Usually there are 2 slides when doing so. I’m not totally sure why this is.
 
-`for Slide in range(SlideCount):`
+```python
+for Slide in range(SlideCount):
+```
 
 If the player is on a wall, floor, and has more than 1 slide we start a “**for**” loop that goes through each slide.
 
-`if(get_slide_collision(Slide).normal.y <= MaxFloorAngleNor_Y):`
+```python
+if(get_slide_collision(Slide).normal.y <= MaxFloorAngleNor_Y):
+```
 
 It first checks to see if the slide collision in question is a wall by checking it against the max floor angle normal (“**MaxFloorAngleNor_Y**”).
 
-`Step_CollPos = get_slide_collision(Slide).position`
+```python
+Step_CollPos = get_slide_collision(Slide).position
+```
 
 If it is, it gets the position of the collision in global space.
 
-`Player_GlobalFeetPos_Y = Player_Position.y - (Player_Height / 2) - get("collision/safe_margin")`
+```python
+Player_GlobalFeetPos_Y = Player_Position.y - (Player_Height / 2) - get("collision/safe_margin")
+```
 
 Then it gets the global position of the player’s “**feet**”, the very bottom of the player character’s collision shape. By default this is 0.9 meters below the player character’s origin, since the default character height is 1.8 meters. But this “**0.9**” does not include the safety margin of the kinematic body, so we include that too.
 
-`if(Player_GlobalFeetPos_Y < Step_CollPos.y):`
+```python
+if(Player_GlobalFeetPos_Y < Step_CollPos.y):
+```
 
 It then checks to see if the global position of the collision slide is even above the player’s “**feet**” in the first place.
 
-`Step_CollPos_RelToPlayer = to_local(Step_CollPos)`
+```python
+Step_CollPos_RelToPlayer = to_local(Step_CollPos)
+```
 
 If it is it gets the local position of the collision position by using “**to_local(Step_CollPos)**”. Since this is called inside “**Player.gd**" that is attached to “**Player.tscn**”, it returns the collision position in the player’s local space.
 
@@ -81,7 +99,9 @@ Also, “**Slope_PlayerVelVec2D**” has already been normalized inside of “**
 
 Note that it is a 3D vector, but the middle element (the Y axis) is “**0.0**”. This is because we are going to be comparing the this against another 3D vector. More on that when we get there.
 
-`Step_CollPos_Global_RelToPlayer = Vector3(Step_CollPos.x, Player_Position.y, Step_CollPos.z) - Player_Position`
+```python
+Step_CollPos_Global_RelToPlayer = Vector3(Step_CollPos.x, Player_Position.y, Step_CollPos.z) - Player_Position
+```
 
 What we do here is get the relative position of the collision compared to the player’s position in global space. We do this by simply subtracting the player’s global position from the collision’s global position.
 
@@ -89,7 +109,9 @@ The Y axis, or the second element, of this vector will always equal “**0**”.
 
 I could have converted the X and Z axis of the collision and player positions into a 2D vector, but that would take extra work on the computer’s part and so we are just going to compare two vectors in the upcoming code in which both vector’s Y axis are “**0**”.
 
-`Step_CollPos_Global_RelToPlayer = Step_CollPos_Global_RelToPlayer.normalized()`
+```python
+Step_CollPos_Global_RelToPlayer = Step_CollPos_Global_RelToPlayer.normalized()
+```
 
 Now this just normalizes the collision position relative to the player, so we can use it in a dot product in the next line of code. Check the “[**Normals Explained: Normalization**](https://github.com/leiget/Godot_FPC_Base/wiki/Normalization)” section of this manual for information on vector normalization.
 
@@ -101,13 +123,17 @@ In this picture, we have the player moving north and a little bit to the east. L
 
 So now what we want to do is find out the angle between these two vectors. We’ll find out how why we need it later.
 
-`Step_CollPos_AngleToPlayer = abs( asin(Step_CollPos_Global_RelToPlayer.dot(Step_PlayerVel_Global_Norm)) )`
+```python
+Step_CollPos_AngleToPlayer = abs( asin(Step_CollPos_Global_RelToPlayer.dot(Step_PlayerVel_Global_Norm)) )
+```
 
 In this line of code, we have a lot going on.
 
 The first thing we need is the dot product of the “**Step_CollPos_Global_RelToPlayer**” vector and the “**Step_PlayerVel_Global_Norm**” vector, so in this line of code we do:
 
-`Step_CollPos_Global_RelToPlayer.dot(Step_PlayerVel_Global_Norm)`
+```python
+Step_CollPos_Global_RelToPlayer.dot(Step_PlayerVel_Global_Norm)
+```
 
 To save time, I’m going to tell you that the dot product is “**0.246385**”. Now, what we want to do is find the arcsine (“**asin()**” in Godot) of that number to get the angle in radians between the direction that the player is walking and the direction of the collision position.
 
@@ -123,17 +149,23 @@ You see why we need trigonometry? In the end, vectors and relations between them
 
 Like I said, we need the angle between the collision position and the player’s velocity. We do this by using “**asin()**” on the dot product we just got. So the code looks like this:
 
-`asin( Step_CollPos_Global_RelToPlayer.dot(Step_PlayerVel_Global_Norm) )`
+```python
+asin( Step_CollPos_Global_RelToPlayer.dot(Step_PlayerVel_Global_Norm) )
+```
 
 And if we were to use real numbers:
 
-`asin( 0.246385 ) = 0.2489484 radians = 14.263692637 degrees`
+```python
+asin( 0.246385 ) = 0.2489484 radians = 14.263692637 degrees
+```
 
 So now we see that the angle between the player’s velocity vector and the collision position is “**1.015985294**” radians, which is about “**14.26**” degrees.
 
 Okay, that all great, but what’s the point? Let’s look at the next line:
 
-`if(Step_CollPos_AngleToPlayer > 0.200712864):`
+```python
+if(Step_CollPos_AngleToPlayer > 0.200712864):
+```
 
 It checks to see if the angle between then player’s velocity vector and the step collision vector is less than about “**0.2007**” radians, or “**11.5**” degrees.
 
@@ -184,7 +216,7 @@ Ray_Result = Ray_SpaceState.intersect_ray(Ray_From,Ray_To,[self])
 
 “**Ray_Result**” cast the ray by using “**Ray_SpaceState.intersect_ray()**” and keeps the result of that ray cast, which we can look at in the next line of code.
 
-So let’s get a visualization of the ray cast to see what we are doing (on the next page):
+So let’s get a visualization of the ray cast to see what we are doing:
 
 ![](https://github.com/leiget/Godot_FPC_Base/blob/master/documents/wiki_pictures/stepup_raytace_vis_01.png)
 
@@ -196,7 +228,9 @@ This ray cast is needed because imagine that there are two separate steps, with 
 
 The red dot represents a collision slide that would be used for stepping up the player. The ray cast we are currently talking about is represented here, and shows why it is necessary.
 
-`if(Ray_Result.empty()):`
+```python
+if(Ray_Result.empty()):
+```
 
 It first checks to see if the ray cast just done is empty. If it isn’t, then nothing happens as the player isn’t able to step up with something in the way, like it would be in the above picture. And if it isn’t the last slide collision, it goes to the next slide.
 
@@ -212,7 +246,7 @@ Now we are going to setup and execute another ray cast. This time, “**Ray_From
 
 ![](https://github.com/leiget/Godot_FPC_Base/blob/master/documents/wiki_pictures/stepup_raytace_vis_03.png)
 
-The reason we need this ray cast is to check and see if there is a floating platform above the collision position that could block the player from being able to get onto it. Here’s a second visualization (on the next page):
+The reason we need this ray cast is to check and see if there is a floating platform above the collision position that could block the player from being able to get onto it. Here’s a second visualization:
 
 ![](https://github.com/leiget/Godot_FPC_Base/blob/master/documents/wiki_pictures/stepup_raytace_vis_04.png)
 
@@ -220,7 +254,9 @@ So what we are doing is casting a ray up to see if there is anything above the s
 
 The reason that the ray cast goes so high is that it shoots all the way up to where the top of player’s collision shape would be if he were on top of the step.
 
-`if(Ray_Result.empty()):`
+```python
+if(Ray_Result.empty()):
+```
 
 Then it checks to see if the ray cast hit anything. If it did, nothing happens, and if it isn’t the last slide collision, it goes to the next slide. If it didn’t then we move on.
 
@@ -242,21 +278,29 @@ And from the side:
 
 And then we have the next line of code:
 
-`if(not Ray_Result.empty()):`
+```python
+if(not Ray_Result.empty()):
+```
 
 And yet again we check to see if the ray cast has a result. But this time we are checking to see if it has something in it instead of checking to see if it’s empty. If it has a result then we continue on with our code. If it doesn’t, it goes to the next slide, or in case that was the last slide it exits out of the “**for**” loop.
 
-`if(SteppingUp_SteppingDistance == 0):`
+```python
+if(SteppingUp_SteppingDistance == 0):
+```
 
 Then we check to see if the stepping distance has been set from a previous loop iteration, to avoid having it set twice.
 
-`Step_Cam_PosBefore_Global = to_global(Node_Camera3D.translation)`
+```python
+Step_Cam_PosBefore_Global = to_global(Node_Camera3D.translation)
+```
 
 Here we get the current global location of the camera (before it’s moved up with the player), and put it into a variable.
 
 If the camera is being interpolated from a previous step and hasn’t finished doing so, this variable becomes the new starting point for the interpolation.
 
-`SteppingUp_SteppingDistance = (Ray_Result.position.y - Player_GlobalFeetPos_Y + Step_SafetyMargin)`
+```python
+SteppingUp_SteppingDistance = (Ray_Result.position.y - Player_GlobalFeetPos_Y + Step_SafetyMargin)
+```
 
 Then we find out the distance to move the player up by getting the vertical position of the ray cast result and subtracting the player’s “feet” vertical position from it, so we can get can get the height of the step.
 
@@ -266,7 +310,9 @@ Then we get the Y axis position of the step. Let’s say it’s “**2.0**”. S
 
 After we get the height of the step we add the step safety margin to it all to make sure the character fully rises above the step.
 
-`CamInterpo_StartingPos_Local_Y = to_local(Step_Cam_PosBefore_Global).y - SteppingUp_SteppingDistance`
+```python
+CamInterpo_StartingPos_Local_Y = to_local(Step_Cam_PosBefore_Global).y - SteppingUp_SteppingDistance
+```
 
 Now we need to get the starting position of the camera in the player’s local space. We do this by getting “**Step_Cam_PosBefore_Global**” (which was set two lines above), converting it to local space with “**to_local()**”, and then getting the Y axis component of it.
 
@@ -285,13 +331,17 @@ The next couple of lines of code. First we check to see if the starting position
 
 So if the camera’s starting position happens to be below “**0.0**”, we just set it to “**0.0**” to keep it from going too far down.
 
-`global_translate(Vector3(0.0, SteppingUp_SteppingDistance, 0.0))`
+```python
+global_translate(Vector3(0.0, SteppingUp_SteppingDistance, 0.0))
+```
 
 Okay, here we actually DO something, instead of just calculations and crap. This line actually moves the player up over the step. Note that we are not using “**move_and_slide()**”. This is because I don’t need any slides to take place. I just need to move the player up. Also be aware that “**global_translate()**” uses the physics engine, which means that you can’t clip through objects with it. At least not with the Bullet physics engine. I haven’t tested with Godot’s built-in physics engine.
 
 So if we accidentally move the player up into something that is hanging over the step, the player won’t get stuck inside of it, so that’s cool.
 
-`Node_Camera3D.translation.y = CamInterpo_StartingPos_Local_Y`
+```python
+Node_Camera3D.translation.y = CamInterpo_StartingPos_Local_Y
+```
 
 This line also actually does something. After moving the whole player up, the camera now needs to come back down to what it was before, so that the camera will be at its starting position for the vertical camera interpolation.
 
@@ -301,17 +351,23 @@ Note that this line of code isn’t actually “**moving**” the camera like it
 
 And, of course, this changes the camera’s local position. (I hope I’m not being too confusing).
 
-`CamInterpo_DoInterpolation = true`
+```python
+CamInterpo_DoInterpolation = true
+```
 
-This line sets the flag that tells the script to vertically interpolate the camera. Check the next section, “**InterpolateCamera()**”, for more information.
+This line sets the flag that tells the script to vertically interpolate the camera. Check the next section, “[**InterpolateCamera()**](https://github.com/leiget/Godot_FPC_Base/wiki/Functions-Explained-In-Depth#interpolatecamera)”, for more information.
 
-`CamInterpo_CurrentTime_Secs = 0`
+```python
+CamInterpo_CurrentTime_Secs = 0
+```
 
 This resets the camera interpolation timer back to 0 since we have a new step.
 
 Okay, so after this we only have one more line of code:
 
-`SteppingUp_SteppingDistance = 0`
+```python
+SteppingUp_SteppingDistance = 0
+```
 
 This line is executed after the “**for**” loop. It set’s the stepping distance back down to “**0.0**” so that the line that checks the stepping distance  (“**if(SteppingUp_SteppingDistance == 0.0):**”) will allow the code following it to be executed.
 
@@ -342,7 +398,9 @@ After that, the camera is moved back down to what it was before the player moved
 ## Example Usage
 Let’s say that we are going to call this function “**_physics_process()**”. It would look like this:
 
-`Current_Interpo_Time = InterpolateCamera(Cam_Start_Pos, Current_Interpo_Time , delta)`
+```python
+Current_Interpo_Time = InterpolateCamera(Cam_Start_Pos, Current_Interpo_Time , delta)
+```
 
 Note that “**InterpolateCamera**” returns a value, and we are putting it into a variable called “**Current_Interpo_Time**”. This is because the function adds “**delta**” to the current interpolation timer inside of the function and returns it back to the timer variable so that it can be used in the next frame.
 
@@ -351,23 +409,31 @@ We also have “**Current_Interpo_Time**” being used as an argument. This is b
 ## The Code
 The first line of code is:
 
-`if(Time_Current < CamInterpo_Length_Secs):`
+```python
+if(Time_Current < CamInterpo_Length_Secs):
+```
 
 It checks to see if the current time of the interpolation is less than the length of the interpolation process as set in the “**SETTINGS**” section. Remember that “**Time_Current**” isn’t a global variable, but is one of the arguments specified when calling this function.
 
 If the camera interpolation isn’t over yet...
 
-`Node_Camera3D.translation.y = lerp(Prev_Pos_Local_Y, CamInterpo_DefaultPosition_Local_Y, Time_Current / CamInterpo_Length_Secs)`
+```python
+Node_Camera3D.translation.y = lerp(Prev_Pos_Local_Y, CamInterpo_DefaultPosition_Local_Y, Time_Current / CamInterpo_Length_Secs)
+```
 
-We start off by changing the camera’s position by using a “**lerp()**” function. Check the “**lerp()**” chapter for an explanation.
+We start off by changing the camera’s position by using a “**lerp()**” function. Check the “[**lerp()**](https://github.com/leiget/Godot_FPC_Base/wiki/lerp())” chapter for an explanation.
 
 After that:
 
-`Time_Current += Time_Delta`
+```python
+Time_Current += Time_Delta
+```
 
 We simply increment the timer according to the delta specified.
 
-`return Time_Current`
+```python
+return Time_Current
+```
 
 And we return the current time after being incremented so we can use it in the next frame loop.
 
@@ -390,11 +456,15 @@ Since “**0.255**” is over the time limit, which is “**0.25**”, the “**
 
 After that:
 
-`CamInterpo_DoInterpolation = false`
+```python
+CamInterpo_DoInterpolation = false
+```
 
 We set the state that says to stop the interpolation.
 
-`return 0.0`
+```python
+return 0.0
+```
 
 And then we return 0, which then resets the counter to 0. And that’s it.
 
@@ -417,19 +487,27 @@ In another situation let’s say that this slope is very wide, and the player is
 
 This is how this function is set up. So now that we have an overview let’s get to the code:
 
-`if(SlideCount > 0):`
+```python
+if(SlideCount > 0):
+```
 
 First we check if there even any slides to be bothered with. If there are we move on and if there aren’t we break out of the whole function.
 
-`for Slide in range(SlideCount):`
+```python
+for Slide in range(SlideCount):
+```
 
 Next we go through all the slides in a loop.
 
-`if(get_slide_collision(Slide).normal.y > MaxFloorAngleNor_Y):`
+```python
+if(get_slide_collision(Slide).normal.y > MaxFloorAngleNor_Y):
+```
 
 Now we check to see if the slide normal is a “floor” or not. If it is, we move on. If not, we go to the next slide, or if that was the last slide we break out of the function.
 
-`Slope_FloorNor2D = Vector2(get_slide_collision(Slide).normal.x, get_slide_collision(Slide).normal.z).normalized()`
+```python
+Slope_FloorNor2D = Vector2(get_slide_collision(Slide).normal.x, get_slide_collision(Slide).normal.z).normalized()
+```
 
 We get the horizontal floor normals; the X and Z axis. We get these instead of the Y axis because we want to find out what direction the slope is facing. We put the X and Z axis normals of the floor slope and put them into a 2D vector.
 
@@ -447,7 +525,9 @@ Sorry if this is hard to read, but it’s kind of long and complicated so I form
 
 What we have here is the horizontal velocity of the player. This is used to dot product against the slope’s normal so we can find out which direction the player is walking on the slope.
 
-`Slope_DotProduct = Slope_FloorNor2D.normalized().dot(Slope_PlayerVelVec2D)`
+```python
+Slope_DotProduct = Slope_FloorNor2D.normalized().dot(Slope_PlayerVelVec2D)
+```
 
 Check the “[**Dot Product**](https://github.com/leiget/Godot_FPC_Base/wiki/Dot-Product)” section for more information on how they work.	
 
@@ -532,7 +612,9 @@ Slope_DotProduct = 0.25
 
 But before we let this be the final amount to affect the player’s gravity, let’s make the gravity falloff smoother, as right now it’s linear. So what we do is use “**pow()**” on our result like this:
 
-`pow( 0.155827654 , 2.0 ) = 0.024282258`
+```python
+pow( 0.155827654 , 2.0 ) = 0.024282258
+```
 
 Check the “[**Math Terms and Functions Explained > pow()**](https://github.com/leiget/Godot_FPC_Base/wiki/pow())” section for how it works and what it can be used for.
 
@@ -569,33 +651,47 @@ It creates a list of objects that the player has touched, and when the player is
 
 The first line:
 
-`if(State_OnFloor or State_OnWalls or State_OnCeiling):`
+```python
+if(State_OnFloor or State_OnWalls or State_OnCeiling):
+```
 
 It checks to see if the player is touching anything at all. If the player is in the air then there’s no point in wasting computational time with this function.
 
 If the player is on a wall, floor, or ceiling…
 
-`if(SlideCount > 0):`
+```python
+if(SlideCount > 0):
+```
 
 This is here just as a safeguard. If the player is on a ceiling, wall, or floor, then of course there’s a slide collision. But just in case there isn’t, we have this here.
 
-`for Slide in range(SlideCount):`
+```python
+for Slide in range(SlideCount):
+```
 
 We start going through the slides.
 
-`if(get_slide_collision(Slide).collider.has_method("Touched_Function")):`
+```python
+if(get_slide_collision(Slide).collider.has_method("Touched_Function")):
+```
 
 The first thing we do is check if the collider of the slide collision has a “**Touched_Function()**” method in a script attached to it. If it does:
 
-`if(not Touch_ObjectsTouched.has(get_slide_collision(Slide).collider)):`
+```python
+if(not Touch_ObjectsTouched.has(get_slide_collision(Slide).collider)):
+```
 
 We then check to see if the collider is already inside the array that holds the list of colliders with  said function that have already been touched. If is has already been touched, nothing happens. If it hasn’t:
 
-`Touch_ObjectsTouched[Slide] = get_slide_collision(Slide).collider`
+```python
+Touch_ObjectsTouched[Slide] = get_slide_collision(Slide).collider
+```
 
 We add the collider to the list of objects that have been touched.
 
-`Touch_ObjectsTouched[Slide].Touched_Function()`
+```python
+Touch_ObjectsTouched[Slide].Touched_Function()
+```
 
 And then we activate the function in question.
 
@@ -608,17 +704,23 @@ SlideCollisions.resize(MaxSlides)
 
 This clears the list that holds the current slide collisions of the player, and then resizes it to the number of maximum slides the player can have at any one time. It’s resized because “**clear()**” sets the size back down to zero.
 
-`for Index in range(SlideCollisions.size()):`
+```python
+for Index in range(SlideCollisions.size()):
+```
 
 Now we have a new for loop, that goes through the “**SlideCollision**” array, adding all the current slide collisions of the player to it, so we can compare them to the “**Touch_ObjectsTouched**” list to see if we are still touching any of those objects.
 
-`if(Index < SlideCount):`
+```python
+if(Index < SlideCount):
+```
 
 So this checks to see if the current iteration of the for loop is less than the amount of current slide collisions, so that we don’t try to access a slide collision that doesn’t exist, causing a segmentation fault.
 
 If it is less then the slide count:
 
-`SlideCollisions[Index] = get_slide_collision(Index).collider`
+```python
+SlideCollisions[Index] = get_slide_collision(Index).collider
+```
 
 This then adds the current slide to the slide collision array.
 
