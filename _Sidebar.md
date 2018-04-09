@@ -41,7 +41,7 @@
 
 * [Coordinate System](https://github.com/leiget/Godot_FPC_Base/wiki/Coordinate-System)
 
-* [Vectors](https://github.com/leiget/Godot_FPC_Base/wiki/Vectors-and-Normals)
+* [Vectors and Normals](https://github.com/leiget/Godot_FPC_Base/wiki/Vectors-and-Normals)
 
 * [Transforms](https://github.com/leiget/Godot_FPC_Base/wiki/Transforms)
 
