@@ -93,7 +93,9 @@ First, we must check to see if “**Crosshair_Size**” is odd in the first plac
 
 We use the modulo operator for this, which looks like this “**%**”. What this does is simply divide the first number against the second, and then returns the remainder. So in our code we have this:
 
-`if(Crosshair_Size % 2 != 0):`
+```python
+if(Crosshair_Size % 2 != 0):
+```
 
 What this does is this: It takes “**Crosshair_Size**”, which is “**23**” in this case, and divides it by two. Then, it returns the remainder, which is “**1**”. What this is basically telling us is that it isn’t even, or else the remainder would be “**0**” because dividing an even number by 2 doesn’t produce any remainders.
 
@@ -101,11 +103,15 @@ Since we’ve found out that our proposed crosshair size isn’t even, we make i
 
 After this, what we now do is simply set the size and position of both the crosshair and it’s red circle child. We set the size by simply calling:
 
-`set_size(Vector2(Crosshair_Size, Crosshair_Size))`
+```python
+set_size(Vector2(Crosshair_Size, Crosshair_Size))
+```
 
 For each node. Then, we set the position of these nodes to half their size, like this:
 
-`set_position( Vector2( (Viewport_Size.x/2 - Crosshair_Size/2) , (Viewport_Size.y/2 - Crosshair_Size/2) ) )`
+```python
+set_position( Vector2( (Viewport_Size.x/2 - Crosshair_Size/2) , (Viewport_Size.y/2 - Crosshair_Size/2) ) )
+```
 
 The reason we set the position to the center of the node instead of to the upper right corner is because in Godot I set the anchor of the “**TextureRect**” to the center of whatever picture I use. Check the Godot manual for information on “**Control**” node anchors. In this case, I simply selected the crosshair node and clicked on the “Layout” menu inside main viewport, went down to “**Anchors only**” and selected “**Center**”. You can also manually set the anchor of the node manually in the node inspector. It’s simply called “**Anchor**” and it’s in the range of “**0.0 – 1.0**”.
 
@@ -125,7 +131,9 @@ In “**ViewportSizeChanged()**”, it sets the font size and the rectangle size
 
 First it gets the size that I want the font to be relative to the screen:
 
-`Font_Size_Rel = 50.0/1080.0`
+```python
+Font_Size_Rel = 50.0/1080.0
+```
 
 So that makes “**Font_Size_Rel**” equal “**0.046296296**”, or ~4.6% of the horizontal screen size. Then, we set the relative size of the label’s rectangle to six times the width of the relative size and 3 times the height of the previous variable. That will end up being about “**(0.27, 0.14)**”. So what that means is that the labels total rectangle size will be about 27% of the screen horizontally and 14% of the screen vertically. That will be the area that the text inside the label will be shown in.
 
