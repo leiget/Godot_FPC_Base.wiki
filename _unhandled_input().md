@@ -10,7 +10,7 @@ The function line looks like this:
 
 The first lines:
 
-```
+```python
 if(event is InputEventMouseMotion):
 	if(MouseLook):
 ```
@@ -45,7 +45,7 @@ Now that we have the X axis rotation of the camera, now we will calculate the ne
 
 Now we need to check that temporary X axis rotation to see if the player’s camera is past looking straight up or down.
 
-```
+```python
 if(Cam_Temp_XRot_Var < -90):
 	Final_Cam_Rot_Local_X = Cam_Temp_XRot_Var + 90 +
 					 Mouse_Rel_Movement.y
@@ -53,14 +53,14 @@ if(Cam_Temp_XRot_Var < -90):
 
 This "**if**" statement checks if the temporary rotation variable is too far down, past looking straight down. If it is we set the rotation to be applied to camera to be as much as it takes to make the camera look straight down.
 
-```
+```python
 elif(Cam_Temp_XRot_Var > 90):
 	Final_Cam_Rot_Local_X = Cam_Temp_XRot_Var - 90 + Mouse_Rel_Movement.y
 ```
 
 On the other hand, if the camera is looking too far up, we do the same thing with this but in the opposite direction.
 
-```
+```python
 else:
 	Final_Cam_Rot_Local_X = Mouse_Rel_Movement.y
 ```
