@@ -131,7 +131,7 @@ So that makes “**Font_Size_Rel**” equal “**0.046296296**”, or ~4.6% of t
 
 After that we make a variable which will hold the size of the viewport. We use that to set the size of the font itself and then set the size of the label rectangle according to the variable we made above, which looks like this:
 
-```
+```python
 get_font("font").set("size", Viewport_Size.y*Font_Size_Rel)
 
 rect_size = Vector2( Viewport_Size.x * Font_RectSize_Rel.x   ,   Viewport_Size.y * Font_RectSize_Rel.y )
