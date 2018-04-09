@@ -2,14 +2,14 @@ This part is simple. All that “**ready()**” does is initialize variables and
 
 The first lines:
 
-```
+```python
 set_process_input(true)
 set_physics_process(true)
 ```
 
 These just activate the input and physics processes.
 
-```
+```python
 move_and_slide(
 		Vector3(0.0, 0.0, 0.0) ,
 		FloorNormal ,
@@ -21,7 +21,7 @@ move_and_slide(
 
 Then we “move” the player. Notice the player doesn’t move anywhere. This is because the functions that check if the player is on the floor, ceiling, or wall are only updated when “**move_and_slide()**” is used. So that’s what we are doing here.
 
-```
+```python
 State_OnFloor = is_on_floor()
 State_OnWalls = is_on_wall()
 State_OnCeiling = is_on_ceiling()
@@ -33,7 +33,7 @@ After that set the collision states.
 
 Then we set the player’s falling state to true, so that he starts falling when the level is started.
 
-```
+```python
 if(not Input.is_action_pressed(String_Jump)):
 	Jump_Released = true
 ```
@@ -48,7 +48,7 @@ This sets the initial position of the player’s position variable.
 
 Then we get the global vertical position of the player’s feet.
 
-```
+```python
 if(Step_MaxHeight > Player_Height * 0.5):
 	Step_MaxHeight = Player_Height * 0.5
 ```
