@@ -34,13 +34,13 @@ It just so happens that in order to find out the direction that our player is fa
 
 ![](https://github.com/leiget/Godot_FPC_Base/blob/master/documents/wiki_pictures/normals_01.png)
 
-For information on how normals work go to the “**Normals Explained > Normals**” section.
+For information on how normals work go to the “[**Normals Explained > Vectors and Normals > Normals**](https://github.com/leiget/Godot_FPC_Base/wiki/Vectors-and-Normals#normals)” section.
 
 In this picture, the thing we are needing is the blue arrow, which represents the Z axis normal, the direction the player is facing. Also note that these normals are in local space.
 
 It’s the same way with “**DirectionInNormalVec3_LeftAndRight**”. All we need to get is the player’s X axis transform, the red arrow.
 
-Be sure to check out the “**Normals Explained > Transforms**” chapter for information on what transforms are. The X axis of the vector would look like this:
+Be sure to check out the “[**Normals Explained > Transforms**](https://github.com/leiget/Godot_FPC_Base/wiki/Transforms)” chapter for information on what transforms are. The X axis of the vector would look like this:
 
 ![](https://github.com/leiget/Godot_FPC_Base/blob/master/documents/wiki_pictures/LeftAndRight_Noraml_Vis_01.png)
 
@@ -241,7 +241,7 @@ else:
 
 When the player presses the forward or backwards action the direction the player is looking is taken from “**DirectionInNormalVec3_FWAndBW**” and put into “**TempMoveVel_FWAndBW**”. Note that we only take the X and Z axis of that normal. The Y axis velocity will be taken care of in different sections, like the falling or jumping section.
 
-Also see that when the player presses the backwards action it simply does the opposite of what pressing the forward action does. Which in this case means that it’s positive. I’ve already explained this before in the “**_physics_process() > Get Info**” section. But a shortened version of the explanation would be that when I made the character I pointed him in the wrong direction on the Z axis. This doesn’t cause any physics problems, it only means that I have to make the forward/backward movement velocity the opposite of whatever it would be if I had faced the player character in the +Z direction in the “**Player.tscn**” file.
+Also see that when the player presses the backwards action it simply does the opposite of what pressing the forward action does. Which in this case means that it’s positive. I’ve already explained this before in the “[**_physics_process() > Get Info**](https://github.com/leiget/Godot_FPC_Base/wiki/physics_process()#get-info)” section. But a shortened version of the explanation would be that when I made the character I pointed him in the wrong direction on the Z axis. This doesn’t cause any physics problems, it only means that I have to make the forward/backward movement velocity the opposite of whatever it would be if I had faced the player character in the +Z direction in the “**Player.tscn**” file.
 
 ```python
 #	LEFT		#
@@ -275,7 +275,7 @@ Let’s look at how that would be visualized:
 
 ![](https://github.com/leiget/Godot_FPC_Base/blob/master/documents/wiki_pictures/LeftAndRight_Noraml_Vis_02.png)
 
-This is the same picture I used in the “**_physics_process() > Get Info**" section of this document.
+This is the same picture I used in the “[**_physics_process() > Get Info**](https://github.com/leiget/Godot_FPC_Base/wiki/physics_process()#get-info)" section of this document.
 
 Let’s say that that the X normal in this represents “**DirectionInNormalVec3_LeftAndRight**” and that it equals “**(-0.914192 , 0.0 , 0.405281)**”. So when the player presses left, we want to take the negative value of the X axis of that vector and negate it. So that means it would look like this:
 
@@ -647,7 +647,7 @@ After all these “**if**” and “**elif**” statements we apply the falling 
 Now we’re getting to the end of the script. Here we actually start applying all the calculation we have done up to this point.
 
 ## MOUSE ROTATION
-Here we rotate the player and his camera. Check the “**_unhandled_input()**” section for more information.
+Here we rotate the player and his camera. Check the “[**_unhandled_input()**](https://github.com/leiget/Godot_FPC_Base/wiki/unhandled_input())” section for more information.
 
 ```python
 if(Mouse_Moved):
@@ -705,14 +705,14 @@ Player_Position = translation
 ```
 
 ## STEPS
-All we do here is execute “**Step_PlayerUp()**”. Click the link to find out more about this function.
+All we do here is execute “[**Step_PlayerUp()**](https://github.com/leiget/Godot_FPC_Base/wiki/Functions-Explained-In-Depth#step_player_up)". Click the link to find out more about this function.
 
 ```python
 Step_Player_Up()
 ```
 
 ## CAMERA INTERPOLATION
-Here we check the progress of any camera interpolation that is taking place and execute “**InterpolateCamera()**”. Click the link more for information.
+Here we check the progress of any camera interpolation that is taking place and execute “[**InterpolateCamera()**](https://github.com/leiget/Godot_FPC_Base/wiki/Functions-Explained-In-Depth#interpolatecamera)”. Click the link more for information.
 
 ```python
 if(CamInterpo_DoInterpolation == true):
