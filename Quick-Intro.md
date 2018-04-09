@@ -18,5 +18,7 @@ The main purpose of this project is to help people (including myself) learn how 
 
 I hope I explain well enough how this project works and how to implement it into your own project.
 
+If there are any problems in this wiki please let me know by opening a issue in the the [issue tracker](https://github.com/leiget/Godot_FPC_Base/issues).
+
 This manual is also available as a PDF file in the project tree:
 [PDF MANUAL](https://github.com/leiget/Godot_FPC_Base/blob/master/documents/manual.pdf)
