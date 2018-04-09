@@ -5,6 +5,7 @@ It goes like this: let’s say we have a 2D vector called “**2D_Vector_01**”
 ![](https://github.com/leiget/Godot_FPC_Base/blob/master/documents/wiki_pictures/vector_normalization_01.png)
 
 But we want to dot product this vector to another one called “**2D_Vector_02**” that is “**(0.5, 0.1)**”. How do we do this? If we didn’t normalize both of these vectors, the result of a dot product between them would be “**2.0**”. This is not what we need.
+
 So what we do is normalize both vectors. We do that in Godot by simply by calling “**normalized()**” from the vector we want to normalize. Example:
 
 ```python
