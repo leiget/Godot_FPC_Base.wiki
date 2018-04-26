@@ -16,13 +16,13 @@ So what we do is normalize both vectors. We do that in Godot by simply by callin
 But what is going on behind the scenes? It’s simple. Let’s take our first vector of “**(2.5, 7.5)**”. We need to get the magnitude (length) of the vector. So we use the Pythagorean theorem to get it. It goes like this:
 
 ```python
-magnitude = √x2 + y2
+magnitude = √(x^2 + y^2)
 ```
 
 Which in this case would be:
 
 ```python
-magnitude = √2.52 + 7.52 = √6.25 + 56.25 = √62.5 = 7.90569415
+magnitude = √(2.5^2 + 7.5^2) = √(6.25 + 56.25) = √62.5 = 7.90569415
 ```
 
 ![](https://github.com/leiget/Godot_FPC_Base/blob/master/documents/wiki_pictures/vector_normalization_02.png)
@@ -32,7 +32,7 @@ The variables “**x**” and “**y**” always need to be positive numbers.
 The Pythagorean theorem actually just looks like this:
 
 ```python
-a2 + b2 = c2
+a^2 + b^2 = c^2
 ```
 
 If “**a**”, “**b**”, and “**c**” were the lengths of the three sides of a triangle. But in order to get the length of a vector, we do just as we have done in the previous code snippets. I just wanted to let you know what the Pythagorean theorem actually was.
